@@ -1,4 +1,25 @@
-on: [push, pull_request, workflow_dispatch]
+# Only skip automatic suites when every changed path is maintenance-only.
+# A manual run still requests full coverage.
+on:
+  push:
+    paths-ignore:
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'docs/**/*.md'
+      - '.github/workflows/**'
+      - 'contributing.md'
+      - 'src/BizHawk.Tests.*/**'
+      - 'ExternalProjects/BizHawk.AnalyzersTests/**'
+  pull_request:
+    paths-ignore:
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'docs/**/*.md'
+      - '.github/workflows/**'
+      - 'contributing.md'
+      - 'src/BizHawk.Tests.*/**'
+      - 'ExternalProjects/BizHawk.AnalyzersTests/**'
+  workflow_dispatch:
 name: Build and test main solution
 
 concurrency:
